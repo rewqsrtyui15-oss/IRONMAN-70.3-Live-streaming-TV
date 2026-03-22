@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRONMAN 70.3 Panama - Live Streaming TV Channel HD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0b0e14;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header-info {
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #ff0000;
+            margin: 5px 0;
+            font-size: 28px;
+        }
+
+        .event-meta {
+            font-size: 16px;
+            color: #cccccc;
+        }
+
+        /* Video Player Style */
+        .player-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            cursor: pointer;
+            border: 2px solid #333;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .main-image {
+            width: 100%;
+            display: block;
+        }
+
+        /* Live Indicator Overlay */
+        .live-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            padding: 5px 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            animation: blink 1s infinite;
+        }
+
+        .live-label::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .hd-label {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 5px 10px;
+            font-weight: bold;
+            border-radius: 4px;
+            font-size: 14px;
+            border: 1px solid #ff0000;
+        }
+
+        .play-icon-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            color: rgba(255, 255, 255, 0.9);
+            transition: 0.3s;
+        }
+
+        .player-container:hover .play-icon-center {
+            color: #ff0000;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* Fake Controls */
+        .controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .progress-bar {
+            flex-grow: 1;
+            height: 5px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 5px;
+            position: relative;
+        }
+
+        .progress-filled {
+            width: 40%;
+            height: 100%;
+            background: red;
+        }
+
+        /* Buttons Section */
+        .button-group {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            text-decoration: none;
+            color: white;
+            padding: 15px 35px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 50px;
+            text-transform: uppercase;
+            transition: transform 0.3s;
+            animation: zoomInOut 1.5s infinite alternate;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-live {
+            background: linear-gradient(45deg, #ff0000, #b30000);
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .btn-account {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            box-shadow: 0 0 20px rgba(46, 204, 113, 0.5);
+            margin-top: 20px;
+            animation: none; /* স্ট্যাটিক সুন্দর বাটন */
+        }
+
+        /* Compatibility Section */
+        .compatibility {
+            background: #161b22;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .device-icons {
+            font-size: 30px;
+            margin: 15px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            color: #8b949e;
+        }
+
+        .telegram-box {
+            margin: 20px 0;
+            padding: 15px;
+            background: #0088cc;
+            border-radius: 5px;
+        }
+
+        .telegram-box a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Animations */
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.3; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes zoomInOut {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Timer Overlay */
+        #timer-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .loader {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #ff0000;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .ads-container {
+            margin-top: 50px;
+            color: #555;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="timer-overlay">
+    <div class="loader"></div>
+    <p>Connecting to Secure Server... <span id="countdown">1</span>s</p>
+</div>
+
+<div class="container">
+    <div class="header-info">
+        <h1>IRONMAN 70.3 🔴 Live streaming TV Channel HD</h1>
+        <p class="event-meta">
+            📅 Date: Today, 22 March 2026 | 📍 Venue: Panama City, Panama <br>
+            🌍 Available Worldwide: US, UK, JP, PK, and more.
+        </p>
+    </div>
+
+    <!-- Video Player Area -->
+    <div class="player-container" onclick="redirectToLink()">
+        <img src="https://is.gd/ISZSQG" alt="Ironman 70.3 Panama" class="main-image">
+        
+        <div class="live-label">LIVE</div>
+        <div class="hd-label">HD 4K</div>
+        
+        <div class="play-icon-center">
+            <i class="fab fa-youtube"></i>
+        </div>
+
+        <div class="controls">
+            <i class="fas fa-play"></i>
+            <span style="font-size: 12px;">00:00:00</span>
+            <div class="progress-bar"><div class="progress-filled"></div></div>
+            <i class="fas fa-volume-up"></i>
+            <span style="font-size: 12px; border: 1px solid #fff; padding: 2px;">HD</span>
+            <i class="fas fa-expand"></i>
+        </div>
+    </div>
+
+    <div class="button-group">
+        <a href="javascript:void(0)" onclick="redirectToLink()" class="btn btn-live">GO LIVE</a>
+        <a href="javascript:void(0)" onclick="redirectToLink()" class="btn btn-live">WATCH LIVE NOW</a>
+    </div>
+
+    <div class="compatibility">
+        <p>Live Stream Today Online, TV Coverage, Replays, Highlights from Anywhere at Anytime.</p>
+        <p>Optimized for:</p>
+        <div class="device-icons">
+            <i class="fas fa-desktop" title="PC & Mac"></i>
+            <i class="fas fa-mobile-alt" title="Android & iPhone"></i>
+            <i class="fas fa-tablet-alt" title="iPad"></i>
+            <i class="fab fa-playstation" title="PS4"></i>
+            <i class="fab fa-xbox" title="Xbox One"></i>
+            <i class="fas fa-tv" title="Smart TVs"></i>
+        </div>
+    </div>
+
+    <a href="javascript:void(0)" onclick="redirectToLink()" class="btn btn-account">CREATE A FREE ACCOUNT</a>
+
+    <div class="telegram-box">
+        <p>👉 Join our Telegram channel to watch All Sports Live Streaming and get links.</p>
+        <a href="https://t.me/+14O_azoxb-U4MDVl" target="_blank">JOIN TELEGRAM CHANNEL</a>
+    </div>
+
+    <!-- Ads Section (Bottom) -->
+    <div class="ads-container">
+        <p>ADVERTISEMENT</p>
+        <!-- আপনি এখানে আপনার এড নেটওয়ার্কের কোড বসাতে পারেন -->
+    </div>
+</div>
+
+<script>
+    const directLink = "https://kirujh.com/af?o=8c33a882c693e2abec60d9cbe4aba323:d39490c75cefc6205f42e7a5a4916ebf&v=ironman";
+
+    function redirectToLink() {
+        document.getElementById('timer-overlay').style.display = 'flex';
+        let timeLeft = 1;
+        const timer = setInterval(function(){
+            if(timeLeft <= 0){
+                clearInterval(timer);
+                window.location.href = directLink;
+            }
+            document.getElementById('countdown').innerHTML = timeLeft;
+            timeLeft -= 1;
+        }, 1000);
+    }
+</script>
+
+<!-- Histats.com  START  (aync)-->
+<script type="text/javascript">var _Hasync= _Hasync|| [];
+_Hasync.push(['Histats.start', '1,4879532,4,0,0,0,00010000']);
+_Hasync.push(['Histats.fasi', '1']);
+_Hasync.push(['Histats.track_hits', '']);
+(function() {
+var hs = document.createElement('script'); hs.type = 'text/javascript'; hs.async = true;
+hs.src = ('//s10.histats.com/js15_as.js');
+(document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
+})();</script>
+<noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4879532&101" alt="website page counter" border="0"></a></noscript>
+<!-- Histats.com  END  -->
+
+</body>
+</html>
